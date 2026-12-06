@@ -177,6 +177,10 @@ section.block > .wrap{display:grid;gap:22px}
 .lb{position:fixed;inset:0;background:rgba(20,16,10,.92);z-index:50;display:grid;place-items:center}
 .lb[hidden]{display:none}
 .lb img{max-width:94vw;max-height:86vh;object-fit:contain;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.lb iframe{width:min(94vw,1100px);height:min(80vh,620px);border:0;background:#000;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.gal button.vid{position:relative;background:#2b241a}
+.gal button.vid::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,255,255,.88) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='%23a07c3a'/%3E%3C/svg%3E") center/22px no-repeat;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.up-hint{margin:-4px 0 0;font-size:.85rem;color:var(--muted);font-style:italic}
 .lb button{position:absolute;background:none;border:0;color:#f6f0e6;font-size:2.4rem;cursor:pointer;padding:12px 18px;line-height:1}
 .lb .x{top:8px;right:8px}.lb .pv{left:4px;top:50%;transform:translateY(-50%)}.lb .nx{right:4px;top:50%;transform:translateY(-50%)}
 @media (max-width:600px){.gal{grid-template-columns:repeat(3,1fr);gap:4px}}
@@ -329,7 +333,7 @@ footer span{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:v
 
 <nav class="top"><div class="wrap">
   <span class="mono">А<i>&amp;</i>Х</span>
-  <ul><li><a href="#invite">Покана</a></li><li><a href="#story">История</a></li><li><a href="#venue">Място</a></li><li class="hide-m"><a href="#faq">Въпроси</a></li><li><a class="nav-photos" href="#photos"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Снимки</a></li></ul>
+  <ul><li><a href="#invite">Покана</a></li><li><a href="#story">История</a></li><li><a href="#venue">Място</a></li><li class="hide-m"><a href="#faq">Въпроси</a></li><li><a class="nav-photos" href="#photos"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Спомени</a></li></ul>
 </div></nav>
 
 <header class="hero" id="top">
@@ -405,20 +409,21 @@ footer span{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:v
 
 <section class="block photos" id="photos"><div class="wrap center">
   <span class="cam-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
-  <span class="eyebrow">Снимките от сватбата</span>
+  <span class="eyebrow">Снимки и видео от сватбата</span>
   <h2>Нашият общ албум</h2>
-  <p class="lead">Искаме да видим деня и през вашите очи. Качете снимките си тук, по време на празника и след него. Ще се появят в галерията, след като ги разгледаме.</p>
+  <p class="lead">Искаме да видим деня и през вашите очи. Споделете снимките и клиповете си тук, по време на празника и след него, в пълното им качество. Ще се появят в галерията, след като ги разгледаме.</p>
   <div class="up">
     <label class="f up-name" id="up-name-w" for="up-name">Вашето име (по желание)<input type="text" id="up-name" maxlength="40" placeholder="за да знаем от кого са"></label>
-    <label class="btn" id="up-btn"><input type="file" id="up-in" accept="image/*" multiple aria-label="Качете снимки">Качете снимки</label>
+    <label class="btn" id="up-btn"><input type="file" id="up-in" accept="image/*,video/*" multiple aria-label="Споделете спомените си: снимки и видео">Споделете спомените си</label>
+    <p class="up-hint">Снимки и видео, колкото пожелаете</p>
     <p class="up-st" id="up-st" role="status" hidden></p>
-    <a id="photo-link" hidden>Имате видео? Качете го в общия албум</a>
+    <a id="photo-link" hidden>Предпочитате Google Photos? Ето общия ни албум</a>
   </div>
   <div class="gal" id="gal"></div>
   <button class="btn ghost" id="gal-more" type="button" hidden>Покажи още</button>
 </div></section>
 
-<div class="lb" id="lb" hidden role="dialog" aria-label="Снимка"><button class="x" type="button" aria-label="Затвори">×</button><button class="pv" type="button" aria-label="Предишна">‹</button><img alt="Снимка от сватбата"><button class="nx" type="button" aria-label="Следваща">›</button></div>
+<div class="lb" id="lb" hidden role="dialog" aria-label="Снимка или видео"><button class="x" type="button" aria-label="Затвори">×</button><button class="pv" type="button" aria-label="Предишна">‹</button><img alt="Снимка от сватбата"><iframe title="Видео от сватбата" allow="autoplay; fullscreen" allowfullscreen hidden></iframe><button class="nx" type="button" aria-label="Следваща">›</button></div>
 
 <section class="block prog" id="faq"><div class="wrap center">
   <span class="eyebrow">Въпроси</span>
@@ -656,54 +661,103 @@ function setPhoto(url){const a=document.getElementById("photo-link"); if(url&&/^
 setPhoto(PHOTO_URL);
 const upIn=document.getElementById("up-in"), upSt=document.getElementById("up-st"), upBtn=document.getElementById("up-btn");
 function upMsg(t){upSt.hidden=!t;upSt.textContent=t||"";}
-function shrink(file){ // до 2048 px, JPEG ~85% → base64
+function readOrig(file){ // оригиналът, байт по байт → base64
+  return new Promise(res=>{const r=new FileReader();
+    r.onload=()=>res({type:file.type||"image/jpeg",data:String(r.result).split(",")[1]}); r.onerror=()=>res(null); r.readAsDataURL(file);});
+}
+function shrink(file){ // само за много големи файлове (над 20 MB): до 4096 px, JPEG 92%
   return new Promise(res=>{
     const url=URL.createObjectURL(file), img=new Image();
-    img.onload=()=>{const k=Math.min(1,2048/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement("canvas");
+    img.onload=()=>{const k=Math.min(1,4096/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement("canvas");
       c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);
-      URL.revokeObjectURL(url);res({type:"image/jpeg",data:c.toDataURL("image/jpeg",.85).split(",")[1]});};
-    img.onerror=()=>{URL.revokeObjectURL(url); if(file.size>9e6) return res(null);
-      const r=new FileReader(); r.onload=()=>res({type:file.type||"image/jpeg",data:String(r.result).split(",")[1]}); r.onerror=()=>res(null); r.readAsDataURL(file);};
+      URL.revokeObjectURL(url);res({type:"image/jpeg",data:c.toDataURL("image/jpeg",.92).split(",")[1]});};
+    img.onerror=()=>{URL.revokeObjectURL(url);res(null);};
     img.src=url;
   });
 }
+const prep=f=>f.size<=20e6?readOrig(f):shrink(f);
+const isVid=f=>/^video\//.test(f.type)||/\.(mov|mp4|m4v|3gp|webm)$/i.test(f.name);
+const isImg=f=>/^image\//.test(f.type)||/\.(heic|heif)$/i.test(f.name);
+const VIDEO_MAX=2*1024**3;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function post(o){const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)});return r.json();}
+async function postRetry(o){ // до 5 опита: при слаб интернет или много качвания наведнъж
+  let last={ok:false};
+  for(let k=0;k<5;k++){
+    try{last=await post(o); if(last.ok||last.error==="closed"||last.error==="expired"||last.error==="size") return last;}catch(_){}
+    await wait(1500*2**k);
+  }
+  return last;
+}
+function b64(blob){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]||"");r.onerror=rej;r.readAsDataURL(blob);});}
+async function sendVideo(f,who,label){
+  const ext=(f.name.match(/\.([a-z0-9]{2,4})$/i)||[,""])[1];
+  const st=await postRetry({action:"vstart",...who,type:f.type||"video/mp4",size:f.size,ext});
+  if(!st.ok) return false;
+  const CH=st.chunk||8388608; let pos=0;
+  while(pos<f.size){
+    upMsg(`${label} · ${Math.floor(pos/f.size*100)}%`);
+    const data=await b64(f.slice(pos,Math.min(pos+CH,f.size)));
+    const r=await postRetry({action:"vchunk",t:st.t,start:pos,data});
+    if(!r.ok) return false;
+    if(r.done) return true;
+    pos=(typeof r.next==="number"&&r.next>pos)?r.next:pos+CH;
+  }
+  return true;
+}
 upIn.onchange=async()=>{
-  const files=[...upIn.files].filter(f=>/^image\//.test(f.type)||/\.(heic|heif)$/i.test(f.name)); upIn.value="";
-  if(!files.length){upMsg("Изберете снимки (видеата качете в общия албум).");return;}
-  if(!API_URL){upMsg("Това е прототип: тук снимките не се качват.");return;}
-  upBtn.classList.add("off"); let ok=0, bad=0;
+  const all=[...upIn.files]; upIn.value="";
+  const files=all.filter(f=>isImg(f)||isVid(f));
+  if(!files.length){upMsg("Изберете снимки или клипове.");return;}
+  if(!API_URL){upMsg("Това е прототип: тук файловете не се качват.");return;}
+  const who={code:(INV&&INV.code)||"",name:document.getElementById("up-name").value};
+  upBtn.classList.add("off"); let ok=0, bad=0, big=0;
+  window.onbeforeunload=()=>"Качването още не е завършило.";
   for(let i=0;i<files.length;i++){
-    upMsg(`Качваме ${i+1} от ${files.length}…`);
+    const f=files[i], label=`Качваме ${i+1} от ${files.length}`;
+    upMsg(label+"…");
     try{
-      const s=await shrink(files[i]); if(!s){bad++;continue;}
-      const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"upload",code:(INV&&INV.code)||"",name:document.getElementById("up-name").value,type:s.type,data:s.data})});
-      const j=await r.json(); if(j.ok) ok++; else bad++;
+      if(isVid(f)){
+        if(f.size>VIDEO_MAX){big++;bad++;continue;}
+        (await sendVideo(f,who,label))?ok++:bad++;
+      }else{
+        const s=await prep(f); if(!s){bad++;continue;}
+        const j=await postRetry({action:"upload",...who,type:s.type,data:s.data}); j.ok?ok++:bad++;
+      }
     }catch(_){bad++;}
   }
+  window.onbeforeunload=null;
   upBtn.classList.remove("off");
-  upMsg(ok?`Благодарим! ${ok===1?"1 снимка е качена":ok+" снимки са качени"}. Ще се появят в галерията, след като ги разгледаме.`+(bad?` (${bad} не успяха, опитайте пак)`:""):"Снимките не се качиха. Проверете връзката и опитайте пак.");
+  const tail=bad?` (${bad} не успяха${big?", клиповете над 2 GB качете в общия албум":", опитайте пак"})`:"";
+  upMsg(ok?`Благодарим! ${ok===1?"Споменът ви е качен":ok+" спомена са качени"}. Ще се появят в галерията, след като ги разгледаме.`+tail:"Не успяхме да ги качим. Проверете връзката и опитайте пак."+(big?" Клиповете над 2 GB качете в общия албум.":""));
 };
 let GAL=[], galShown=0, lbI=0;
-const gal=document.getElementById("gal"), more=document.getElementById("gal-more"), lb=document.getElementById("lb"), lbImg=lb.querySelector("img");
+const gal=document.getElementById("gal"), more=document.getElementById("gal-more"), lb=document.getElementById("lb"), lbImg=lb.querySelector("img"), lbVid=lb.querySelector("iframe");
 const thumb=(id,w)=>"https://drive.google.com/thumbnail?id="+encodeURIComponent(id)+"&sz=w"+w;
+const vidId=x=>x.indexOf("v:")===0?x.slice(2):"";
 function galMore(){
   const next=GAL.slice(galShown,galShown+30);
-  next.forEach((id,k)=>{const i=galShown+k;const b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Снимка "+(i+1));
-    const im=document.createElement("img");im.loading="lazy";im.alt="";im.src=thumb(id,500);im.onerror=()=>{if(!im.dataset.f){im.dataset.f=1;im.src="https://lh3.googleusercontent.com/d/"+id+"=w500";}else b.remove();};
+  next.forEach((x,k)=>{const i=galShown+k, v=vidId(x), id=v||x;const b=document.createElement("button");b.type="button";b.setAttribute("aria-label",(v?"Видео ":"Снимка ")+(i+1));
+    if(v) b.className="vid";
+    const im=document.createElement("img");im.loading="lazy";im.alt="";im.src=thumb(id,500);im.onerror=()=>{if(!im.dataset.f){im.dataset.f=1;im.src="https://lh3.googleusercontent.com/d/"+id+"=w500";}else if(v){im.remove();}else b.remove();};
     b.appendChild(im);b.onclick=()=>openLb(i);gal.appendChild(b);});
   galShown+=next.length; more.hidden=galShown>=GAL.length;
 }
 more.onclick=galMore;
-function openLb(i){lbI=(i+GAL.length)%GAL.length;lbImg.src=thumb(GAL[lbI],2000);lb.hidden=false;}
-lb.querySelector(".x").onclick=()=>{lb.hidden=true;lbImg.src="";};
+function openLb(i){lbI=(i+GAL.length)%GAL.length;const v=vidId(GAL[lbI]);
+  if(v){lbImg.hidden=true;lbImg.src="";lbVid.hidden=false;lbVid.src="https://drive.google.com/file/d/"+encodeURIComponent(v)+"/preview";}
+  else{lbVid.hidden=true;lbVid.src="about:blank";lbImg.hidden=false;lbImg.src=thumb(GAL[lbI],2000);}
+  lb.hidden=false;}
+function closeLb(){lb.hidden=true;lbImg.src="";lbVid.src="about:blank";}
+lb.querySelector(".x").onclick=closeLb;
 lb.querySelector(".pv").onclick=e=>{e.stopPropagation();openLb(lbI-1);};
 lb.querySelector(".nx").onclick=e=>{e.stopPropagation();openLb(lbI+1);};
-lb.onclick=e=>{if(e.target===lb){lb.hidden=true;lbImg.src="";}};
-document.addEventListener("keydown",e=>{if(lb.hidden)return; if(e.key==="Escape")lb.querySelector(".x").click(); if(e.key==="ArrowLeft")openLb(lbI-1); if(e.key==="ArrowRight")openLb(lbI+1);});
+lb.onclick=e=>{if(e.target===lb)closeLb();};
+document.addEventListener("keydown",e=>{if(lb.hidden)return; if(e.key==="Escape")closeLb(); if(e.key==="ArrowLeft")openLb(lbI-1); if(e.key==="ArrowRight")openLb(lbI+1);});
 if(API_URL){
   const d=document.querySelector(".demo"); if(d) d.remove();
   fetch(API_URL+"?action=config").then(r=>r.json()).then(j=>{ if(!j||!j.ok) return; setPhoto(j.photoUrl);
-    if(j.upload===false){upBtn.classList.add("off");upBtn.lastChild.textContent="Качването ще се отвори скоро";document.getElementById("up-name-w").hidden=true;}
+    if(j.upload===false){upBtn.classList.add("off");upBtn.lastChild.textContent="Качването ще се отвори скоро";document.querySelector(".up-hint").hidden=true;document.getElementById("up-name-w").hidden=true;}
     if(j.gallery!==false) fetch(API_URL+"?action=gallery").then(r=>r.json()).then(g=>{if(g&&g.ok&&g.photos){GAL=g.photos;galMore();}}).catch(()=>{});
   }).catch(()=>{});
 }
