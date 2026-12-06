@@ -148,6 +148,10 @@ section.block > .wrap{display:grid;gap:22px}
 .inv .when span:last-child{text-align:left;border-block:1px solid var(--line);padding:6px 0}
 .inv .when b{font-family:var(--f-display);font-weight:500;font-size:3.2rem;line-height:1;letter-spacing:0}
 .inv .fine{font-size:.92rem;color:var(--muted)}
+.notes{display:grid;justify-items:center;gap:10px;margin-top:4px}
+.notes p{margin:0;font-family:var(--f-display);font-style:italic;font-size:1.22rem;line-height:1.35;color:var(--ink)}
+.notes b{font-style:normal;font-weight:600;color:var(--accent)}
+.notes i{width:7px;height:7px;background:var(--gold);transform:rotate(45deg);opacity:.75}
 .pnote{font-family:var(--f-display);font-style:italic;font-size:1.2rem;line-height:1.35;color:var(--ink);background:var(--paper);border:1px solid var(--gold);padding:12px 18px;margin:6px 0;max-width:34ch}
 .guest{border:1px solid var(--line);padding:16px;display:grid;gap:14px;text-align:left;background:var(--card)}
 .faq .verse{font-family:var(--f-display);font-style:italic;font-size:1.25rem;line-height:1.5}
@@ -344,7 +348,7 @@ footer span{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:v
     <p>Ресторант „Лебед“, Панчарево</p>
     <div class="adults"><b>Вечер за възрастни</b><span>С много обич към малките ви, този път ще празнуваме само с големите.</span></div>
     <p class="pnote" id="inv-note" hidden></p>
-    <p class="fine">Символичен ритуал над езерото, вечеря и танци до късно през нощта.<br>Най-хубавият подарък за нас е вашето присъствие.<br>Моля, потвърдете присъствие до 9 юли 2027 г.</p>
+    <div class="notes"><p>Ритуал над езерото, вечеря<br>и танци, докато краката издържат.</p><i aria-hidden="true"></i><p>Подаръкът? Най-хубавият е в плик.<br>А цветята оставете на нас.</p><i aria-hidden="true"></i><p>Кажете ни своето „да“ до <b>9 юли 2027</b>.</p></div>
   </div>
   </div>
   <div class="rsvp-wrap" id="rsvp">
@@ -377,7 +381,7 @@ footer span{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:v
     <div class="info"><h3>Програма</h3><p>Очаквайте я скоро. Започваме в 17:00 ч., а купонът ще продължи до късните часове, така че носете доброто си настроение!</p></div>
     <div class="info"><h3>Адрес</h3><p>На брега на Панчаревското езеро, около 20 минути с кола от центъра.</p><a href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A0%D0%B5%D1%81%D1%82%D0%BE%D1%80%D0%B0%D0%BD%D1%82+%D0%9B%D0%B5%D0%B1%D0%B5%D0%B4+%D0%9F%D0%B0%D0%BD%D1%87%D0%B0%D1%80%D0%B5%D0%B2%D0%BE" target="_blank" rel="noopener">Google Maps</a></div>
     <div class="info"><h3>Транспорт и паркинг</h3><p>Ресторантът има собствен паркинг. Местата са безплатни и през цялата вечер са само за нашите гости. Още подробности за транспорта ще добавим скоро.</p></div>
-    <div class="info"><h3>Облекло</h3><p>Официално. Нямаме цветова гама, само ви молим да сте официални. Бъдете най-красивата версия на себе си и се развихрете! Единствено бялото оставяме за булката.</p></div>
+    <div class="info"><h3>Облекло</h3><p>Официално. Нямаме цветова гама, само ви молим да сте официални: за дамите рокля или елегантен панталон, за господата риза и панталон. Бъдете най-красивата версия на себе си и се развихрете! А вие, дами, оставете бялото за булката.</p></div>
   </div>
 </div></section>
 
@@ -393,12 +397,12 @@ footer span{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:v
   <span class="eyebrow">Въпроси</span>
   <h2>Може би се чудите</h2>
   <div class="faq">
-    <details><summary>Какво да подарим?</summary><p class="verse">Най-ценен дар е да сте с нас в този миг,<br>а ако ще дарявате, нека е в плик.<br>Без цветя, моля, те са грижа за нас,<br>донесете усмивки и танци със вас!</p></details>
+    <details><summary>Какво да подарим?</summary><p class="verse">Най-ценен дар е да сте с нас в този миг,<br>а ако ще дарявате, то нека да е в плик.<br>Без цветя! Украсата ще е грижата за нас,<br>донесете си усмивките и танците със вас!</p></details>
     <details><summary>Мога ли да доведа придружител?</summary><p>Ако поканата ви е за повече от един човек, при потвърждението ще изберете колко души идвате. Ако е за един, поканата е лично за вас.</p></details>
     <details><summary>Може ли да дойдем с децата?</summary><p>Празникът е замислен за възрастни, и то с мисъл за вас. Искаме тази вечер да се отпуснете, да танцувате и да се насладите на всеки миг, без да се грижите за никого. Благодарим ви за разбирането!</p></details>
-    <details><summary>Имам алергия или не ям месо.</summary><p>Основното ястие е пилешко или свинско и всеки гост избира своето при потвърждението. Ако имате алергия или хранително ограничение, напишете го там и ще го уточним с ресторанта.</p></details>
+    <details><summary>Какво ще има за хапване?</summary><p>Основните ястия на ресторанта предвиждат само пилешко или свинско месо, като всеки гост избира предпочитанието си при потвърждението. Ако имате допълнителни нужди, запишете ги в потвърждението на поканата.</p></details>
     <details><summary>Към кого да се обърна в деня?</summary><p>Към кумовете. Телефонът им ще бъде тук малко преди сватбата.</p></details>
-    <details><summary>Как ще се приберем след сватбата?</summary><p>Тъй като планираме да продължим няколко часа след полунощ, препоръчваме таксиметров превоз или личен автомобил. Ако решим нещо допълнително, ще ви информираме.</p></details>
+    <details><summary>Как ще се приберем след сватбата?</summary><p>Празникът ще продължи няколко часа след полунощ, затова най-вероятно ще разчитаме на таксита или лични автомобили.</p></details>
     <details><summary>Какво става, ако вали?</summary><p>При лек дъжд оставаме навън. Само ако вали като из ведро, ритуалът ще бъде вътре в ресторанта. Програмата остава същата.</p></details>
   </div>
 </div></section>
