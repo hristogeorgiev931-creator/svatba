@@ -164,7 +164,8 @@ section.block > .wrap{display:grid;gap:22px}
 [hidden]{display:none!important}
 .up{display:grid;justify-items:center;gap:12px;width:100%;max-width:420px;margin:0 auto}
 .up .up-name{width:100%;text-align:left}
-#up-btn{cursor:pointer}
+#up-btn{cursor:pointer;position:relative;overflow:hidden}
+#up-in{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
 #up-btn.off{opacity:.5;pointer-events:none}
 .up-st{margin:0;font-size:.92rem;color:var(--muted)}
 #photo-link{font-size:.9rem;color:var(--accent)}
@@ -409,7 +410,7 @@ footer span{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:v
   <p class="lead">Искаме да видим деня и през вашите очи. Качете снимките си тук, по време на празника и след него. Ще се появят в галерията, след като ги разгледаме.</p>
   <div class="up">
     <label class="f up-name" id="up-name-w" for="up-name">Вашето име (по желание)<input type="text" id="up-name" maxlength="40" placeholder="за да знаем от кого са"></label>
-    <label class="btn" id="up-btn"><input type="file" id="up-in" accept="image/*" multiple hidden>Качете снимки</label>
+    <label class="btn" id="up-btn"><input type="file" id="up-in" accept="image/*" multiple aria-label="Качете снимки">Качете снимки</label>
     <p class="up-st" id="up-st" role="status" hidden></p>
     <a id="photo-link" hidden>Имате видео? Качете го в общия албум</a>
   </div>
